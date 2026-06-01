@@ -27,6 +27,8 @@ jobs:
         with:
           name: firefox-${{ github.ref_name }}
           path: .output/*.zip
+          # .output is a dot-directory; v4 skips hidden paths unless told otherwise.
+          include-hidden-files: true
       - name: Submit to AMO
         run: bun run submit:firefox
         env:
