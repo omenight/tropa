@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Theme tokens.
+
+   Raw values live in @layer base, split by light/dark; the Tailwind color
+   utilities reference them through @theme inline, so `bg-surface`, `text-fg`,
+   `border-border`, `text-muted`, etc. flip with the active theme automatically.
+
+   Theme resolution (set by src/lib/appearance.ts from pref.appearance.theme):
+     - no [data-theme]       -> follow the OS (prefers-color-scheme)
+     - [data-theme="light"]  -> force light
+     - [data-theme="dark"]   -> force dark (same as the :root default)
+
+   Accent defaults to a soft azure. At runtime appearance.ts may override --accent
+   with a chosen swatch, or - on Firefox - the OS accent (the AccentColor system
+   keyword, which Chromium doesn't support, so it keeps the azure fallback).
+--------------------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    /* Dark - the default, and what OS-dark uses. */
+    --page: oklch(0.145 0 0);
+    --surface: oklch(0.205 0 0);
+    --elevated: oklch(0.269 0 0);
+    --border: oklch(0.269 0 0);
+    --border-strong: oklch(0.371 0 0);
+    --border-hover: oklch(0.556 0 0);
+    --fg: oklch(0.97 0 0);
+    --muted: oklch(0.708 0 0);
+    --faint: oklch(0.556 0 0);
+
+    --accent: oklch(0.62 0.13 248);
+    --accent-fg: oklch(0.985 0 0);
+
+    --danger: oklch(0.704 0.191 22.2);
+    --success: oklch(0.792 0.16 162);
+    --warn: oklch(0.828 0.149 84);
+  }
+
+  /* OS light, when the user hasn't forced a theme. Accent vars are intentionally
+     left to inherit the :root defaults (they're theme-independent). */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      --page: oklch(0.97 0 0);
+      --surface: oklch(1 0 0);
+      --elevated: oklch(0.945 0 0);
+      --border: oklch(0.922 0 0);
+      --border-strong: oklch(0.87 0 0);
+      --border-hover: oklch(0.708 0 0);
+      --fg: oklch(0.205 0 0);
+      --muted: oklch(0.45 0 0);
+      --faint: oklch(0.6 0 0);
+      --danger: oklch(0.58 0.22 27);
+      --success: oklch(0.6 0.17 157);
+      --warn: oklch(0.62 0.15 70);
+    }
+  }
+
+  /* Forced light wins over the OS. */
+  :root[data-theme="light"] {
+    --page: oklch(0.97 0 0);
+    --surface: oklch(1 0 0);
+    --elevated: oklch(0.945 0 0);
+    --border: oklch(0.922 0 0);
+    --border-strong: oklch(0.87 0 0);
+    --border-hover: oklch(0.708 0 0);
+    --fg: oklch(0.205 0 0);
+    --muted: oklch(0.45 0 0);
+    --faint: oklch(0.6 0 0);
+    --danger: oklch(0.58 0.22 27);
+    --success: oklch(0.6 0.17 157);
+    --warn: oklch(0.62 0.15 70);
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-hover: var(--border-hover);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+}
+
+@theme {
+  /* Breathing circle for the Wellbeing cooldown (inhale = expand, exhale = shrink).
+     One slow cycle; the panel toggles the in/out label in sync. */
+  --animate-breathe: breathe 8s ease-in-out infinite;
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(0.5);
+      opacity: 0.55;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* UI font routed through --app-font so `font-sans` / `font-mono` follow the
+     same knob the appearance setting flips at runtime. */
+  --font-sans: var(--app-font);
+  --font-mono: var(--app-font);
+}
+
+@layer base {
+  :root {
+    /* Default UI font. appearance.ts overrides this at runtime per the font
+       setting: document.documentElement.style.setProperty('--app-font', ...). */
+    --app-font: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo,
+      Consolas, monospace;
+  }
+
+  /* Wins over Preflight's html rule (same layer, later in source). */
+  html {
+    font-family: var(--app-font);
+  }
+
+  body {
+    background-color: var(--page);
+    color: var(--fg);
+  }
+}

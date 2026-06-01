@@ -1,0 +1,31 @@
+{
+  "name": "tropa",
+  "description": "A modern proxy switcher for Firefox and Chromium browsers",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_OPTIONS=--disable-warning=DEP0205 wxt",
+    "dev:firefox": "NODE_OPTIONS=--disable-warning=DEP0205 wxt -b firefox",
+    "build": "NODE_OPTIONS=--disable-warning=DEP0205 wxt build",
+    "build:firefox": "NODE_OPTIONS=--disable-warning=DEP0205 wxt build -b firefox",
+    "zip": "NODE_OPTIONS=--disable-warning=DEP0205 wxt zip",
+    "zip:firefox": "NODE_OPTIONS=--disable-warning=DEP0205 wxt zip -b firefox",
+    "submit:firefox": "NODE_OPTIONS=--disable-warning=DEP0205 wxt submit --firefox-zip .output/*-firefox.zip --firefox-sources-zip .output/*-sources.zip",
+    "compile": "tsc --noEmit",
+    "postinstall": "NODE_OPTIONS=--disable-warning=DEP0205 wxt prepare"
+  },
+  "comment:NODE_OPTIONS": "DEP0205 (module.register deprecated) is emitted by @tailwindcss/node's loader while loading wxt.config.ts under Node 23+. Cosmetic/upstream. Silenced per-code below so other deprecations still surface; drop once @tailwindcss/node uses module.registerHooks().",
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/chrome": "^0.0.287",
+    "lucide-static": "^1.17.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.3",
+    "wxt": "^0.20.0"
+  }
+}
