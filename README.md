@@ -19,6 +19,25 @@ settings, so switching over is lossless.
 
 No accounts, no telemetry, no ads. See [PRIVACY.md](PRIVACY.md).
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/popup.png" width="250" alt="Toolbar popup">
+  <img src="screenshots/proxies.png" width="530" alt="Proxies panel">
+</p>
+
+<details>
+<summary>More - routing, wellbeing, network, appearance, data</summary>
+
+<p align="center">
+  <img src="screenshots/routing.png" width="720" alt="Routing"><br>
+  <img src="screenshots/wellbeing.png" width="720" alt="Wellbeing blocklist"><br>
+  <img src="screenshots/network.png" width="720" alt="Network"><br>
+  <img src="screenshots/appearance.png" width="720" alt="Appearance"><br>
+  <img src="screenshots/data.png" width="720" alt="Data">
+</p>
+</details>
+
 ## Browsers
 
 | Browser | Minimum |
