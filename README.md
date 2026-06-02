@@ -1,4 +1,6 @@
-# <img src="src/assets/logo.svg" height="28" alt=""> Tropa
+<img src="src/assets/logo.svg" height="44" alt="">
+
+# Tropa
 
 A modern proxy switcher for Firefox and Chromium browsers.
 
@@ -22,8 +24,8 @@ No accounts, no telemetry, no ads. See [PRIVACY.md](PRIVACY.md).
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/popup.png" width="250" alt="Toolbar popup">
-  <img src="screenshots/proxies.png" width="530" alt="Proxies panel">
+  <img src="screenshots/popup.png" height="280" alt="Toolbar popup">
+  <img src="screenshots/proxies.png" height="280" alt="Proxies panel">
 </p>
 
 <details>
