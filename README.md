@@ -1,4 +1,6 @@
-<img src="src/assets/logo.svg" height="44" alt="">
+<p align="center">
+  <img src="src/assets/logo.svg" height="72" alt="">
+</p>
 
 # Tropa
 
