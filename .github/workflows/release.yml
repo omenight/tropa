@@ -16,14 +16,22 @@ jobs:
   submit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
+      - name: Check tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          pkg="v$(jq -r .version package.json)"
+          if [ "$pkg" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $pkg. Bump \"version\" in package.json, commit, and re-tag."
+            exit 1
+          fi
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Build extension + sources zip
         run: bun run zip:firefox
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: firefox-${{ github.ref_name }}
           path: .output/*.zip

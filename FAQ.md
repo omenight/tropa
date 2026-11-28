@@ -13,7 +13,7 @@ the file. Older FoxyProxy formats (v3-v8) are not supported - export from v9
 first.
 
 **Which browsers are supported?**
-Firefox 128+ (including Firefox for Android) and Chromium 108+ (Chrome, Edge,
+Firefox 140+ (Firefox for Android 142+) and Chromium 108+ (Chrome, Edge,
 Brave, Chromium). Both use Manifest V3.
 
 **Why are some features missing on Chrome?**

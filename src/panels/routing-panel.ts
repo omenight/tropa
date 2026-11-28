@@ -14,12 +14,6 @@ interface Container {
   color: string;
 }
 
-// 'contextualIdentities' isn't in WXT's Chrome-shaped permission union; cast to
-// the permissions.contains/request parameter type.
-const CONTAINER_PERMISSION = {
-  permissions: ['contextualIdentities'],
-} as unknown as Parameters<typeof browser.permissions.contains>[0];
-
 // Firefox's container color names -> a representative swatch. These are data
 // colors (the user's own container colors), not theme UI, so a fixed map is fine.
 const CONTAINER_COLORS: Record<string, string> = {
@@ -88,7 +82,6 @@ export class RoutingPanel extends LitElement {
 
   // Firefox container routing (cookieStoreId -> proxy). Loaded on demand.
   @state() private containers: Container[] = [];
-  @state() private containerAccess = false; // contextualIdentities permission held
   @state() private incognitoAllowed = true; // private-window access granted
 
   private saveTimer?: ReturnType<typeof setTimeout>;
@@ -330,8 +323,7 @@ export class RoutingPanel extends LitElement {
 
   private async loadContainers() {
     this.incognitoAllowed = await browser.extension.isAllowedIncognitoAccess().catch(() => false);
-    this.containerAccess = await browser.permissions.contains(CONTAINER_PERMISSION).catch(() => false);
-    if (this.containerAccess) await this.queryContainers();
+    await this.queryContainers();
   }
 
   private async queryContainers() {
@@ -353,14 +345,6 @@ export class RoutingPanel extends LitElement {
       }));
     } catch {
       this.containers = [];
-    }
-  }
-
-  private async requestContainerAccess() {
-    const granted = await browser.permissions.request(CONTAINER_PERMISSION).catch(() => false);
-    if (granted) {
-      this.containerAccess = true;
-      await this.queryContainers();
     }
   }
 
@@ -397,24 +381,20 @@ export class RoutingPanel extends LitElement {
                       effect.</span
                     >`,
               )}
-              ${this.containerAccess
-                ? this.containers.length
-                  ? this.containers.map((c) =>
-                      this.renderContextRow(
-                        html`<span
-                            class="inline-block w-2.5 h-2.5 rounded-full shrink-0"
-                            style=${`background:${CONTAINER_COLORS[c.color] ?? CONTAINER_COLORS.toolbar}`}
-                          ></span
-                          >${c.name}`,
-                        c.cookieStoreId,
-                      ),
-                    )
-                  : html`<p class="text-xs text-faint">
-                      No containers found. Create one in Firefox to route it.
-                    </p>`
-                : html`<button class=${ADD} @click=${this.requestContainerAccess}>
-                    ${icon.layers(14)} Allow access to your containers
-                  </button>`}
+              ${this.containers.length
+                ? this.containers.map((c) =>
+                    this.renderContextRow(
+                      html`<span
+                          class="inline-block w-2.5 h-2.5 rounded-full shrink-0"
+                          style=${`background:${CONTAINER_COLORS[c.color] ?? CONTAINER_COLORS.toolbar}`}
+                        ></span
+                        >${c.name}`,
+                      c.cookieStoreId,
+                    ),
+                  )
+                : html`<p class="text-xs text-faint">
+                    No containers found. Create one in Firefox to route it.
+                  </p>`}
             </div>
           `,
     );

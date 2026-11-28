@@ -37,15 +37,17 @@ export default defineConfig({
     browser_specific_settings: {
       gecko: {
         id: 'tropa@0443n',
-        strict_min_version: '128.0',
+        // 140 / Android 142 are the first versions that understand
+        // data_collection_permissions.
+        strict_min_version: '140.0',
         // Firefox requires new extensions to declare data collection (since
         // 2025-11-03). Tropa collects/transmits no personal data - no telemetry,
         // no accounts; the Detect geo lookup goes to a user-chosen provider, not
-        // us - so we declare the explicit "none". Firefox < 140 ignores the key.
+        // us - so we declare the explicit "none".
         data_collection_permissions: { required: ['none'] },
       },
       gecko_android: {
-        strict_min_version: '128.0',
+        strict_min_version: '142.0',
       },
     },
   },
@@ -73,14 +75,14 @@ export default defineConfig({
         delete manifest.commands.setTabProxy;
         delete manifest.commands.unsetTabProxy;
       }
-      // Containers are Firefox-only. contextualIdentities is requested on demand
-      // from the Routing panel, so it's an optional permission - and only valid
-      // on Firefox (Chromium rejects unknown permission strings).
+      // Containers are Firefox-only (Chromium rejects unknown permission strings).
+      // Firefox only accepts contextualIdentities as a required permission - it
+      // is prompt-free, so it can't be optional.
       if (wxt.config.browser === 'firefox') {
-        manifest.optional_permissions ??= [];
+        manifest.permissions ??= [];
         // 'contextualIdentities' is Firefox-only and not in WXT's permission union.
-        const opt = manifest.optional_permissions as string[];
-        if (!opt.includes('contextualIdentities')) opt.push('contextualIdentities');
+        const perms = manifest.permissions as string[];
+        if (!perms.includes('contextualIdentities')) perms.push('contextualIdentities');
       }
     },
   },
