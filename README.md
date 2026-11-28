@@ -6,10 +6,9 @@
 
 A modern proxy switcher for Firefox and Chromium browsers.
 
-Tropa (from Russian *tropa*, "path") is an independent redesign based on
-[FoxyProxy](https://github.com/foxyproxy/browser-extension), rebuilt on a modern
-stack (WXT + Lit + Tailwind + TypeScript). It imports your existing FoxyProxy v9
-settings, so switching over is lossless.
+Tropa (from Russian *tropa*, "path") is built on a modern stack (WXT + Lit +
+Tailwind + TypeScript). It imports your existing FoxyProxy v9 settings, so
+switching over is lossless.
 
 ## Features
 
@@ -74,4 +73,5 @@ bun run compile        # type-check only
 
 ## License
 
-[GPL v2](LICENSE). Tropa is a derivative of FoxyProxy, which is also GPL v2.
+[GPL v2](LICENSE). Tropa includes code originally derived from
+[FoxyProxy](https://github.com/foxyproxy/browser-extension) (GPL v2).

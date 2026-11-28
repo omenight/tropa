@@ -38,8 +38,7 @@ export class AboutPanel extends LitElement {
           </div>
 
           <p class="text-xs text-faint leading-relaxed pt-1 border-t border-border">
-            Tropa is an independent redesign based on FoxyProxy, released under the GNU General
-            Public License v2.
+            Free software, released under the GNU General Public License v2.
           </p>
         </section>
       </div>

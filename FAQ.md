@@ -1,10 +1,9 @@
 # FAQ
 
 **Is Tropa related to FoxyProxy?**
-Tropa is an independent redesign based on the FoxyProxy browser extension,
-rebuilt on a modern stack (WXT + Lit + Tailwind + TypeScript). It is not
-affiliated with or endorsed by FoxyProxy and does not track upstream - it is its
-own project, under the same GPL v2 license.
+No. Tropa is its own project and is not affiliated with or endorsed by
+FoxyProxy. It started from FoxyProxy's GPL v2 code and is released under the
+same license.
 
 **Can I import my FoxyProxy settings?**
 Yes. Tropa's storage format is compatible with FoxyProxy v9 JSON exports. In
