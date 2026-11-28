@@ -3,7 +3,7 @@
 Tropa is free and open source software. It does not collect or share any user
 data. There is no telemetry, no analytics, no cookies, no web beacons, no
 accounts, and no advertising. All behavior is described below, and the
-[source code](https://github.com/0443n/tropa) is available to verify.
+[source code](https://github.com/omenight/tropa) is available to verify.
 
 ### Your data
 
@@ -41,4 +41,4 @@ setting. It is requested only when you turn it on, and sends no data anywhere.
 
 ### Questions
 
-Open an issue at https://github.com/0443n/tropa/issues.
+Open an issue at https://github.com/omenight/tropa/issues.

@@ -2,7 +2,7 @@ import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import * as icon from '../lib/icons';
 
-const REPO = 'https://github.com/0443n/tropa';
+const REPO = 'https://github.com/omenight/tropa';
 
 @customElement('about-panel')
 export class AboutPanel extends LitElement {
