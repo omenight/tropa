@@ -45,7 +45,8 @@ No accounts, no telemetry, no ads. See [PRIVACY.md](PRIVACY.md).
 
 | Browser | Minimum |
 |---|---|
-| Firefox (+ Android) | 128 |
+| Firefox | 140 |
+| Firefox for Android | 142 |
 | Chrome / Edge / Brave / Chromium | 108 |
 
 Both ship as Manifest V3.
