@@ -9,11 +9,9 @@ export default defineConfig({
     name: 'Tropa',
     description: 'A modern proxy switcher - and more for browsing on your own terms',
     permissions: [
-      'alarms',
       'contextMenus',
       'declarativeNetRequest',
       'downloads',
-      'notifications',
       'proxy',
       'storage',
       'tabs',
@@ -77,12 +75,15 @@ export default defineConfig({
       }
       // Containers are Firefox-only (Chromium rejects unknown permission strings).
       // Firefox only accepts contextualIdentities as a required permission - it
-      // is prompt-free, so it can't be optional.
+      // is prompt-free, so it can't be optional. Alarms drive auto-verify, which
+      // is Firefox-only; the Chrome Web Store rejects unused permissions.
       if (wxt.config.browser === 'firefox') {
         manifest.permissions ??= [];
         // 'contextualIdentities' is Firefox-only and not in WXT's permission union.
         const perms = manifest.permissions as string[];
-        if (!perms.includes('contextualIdentities')) perms.push('contextualIdentities');
+        for (const p of ['alarms', 'contextualIdentities']) {
+          if (!perms.includes(p)) perms.push(p);
+        }
       }
     },
   },
