@@ -14,6 +14,7 @@
     "submit:chrome": "NODE_OPTIONS=--disable-warning=DEP0205 wxt submit --chrome-zip .output/*-chrome.zip",
     "submit:firefox": "NODE_OPTIONS=--disable-warning=DEP0205 wxt submit --firefox-zip .output/*-firefox.zip --firefox-sources-zip .output/*-sources.zip",
     "compile": "tsc --noEmit",
+    "screenshots": "bun run build && bun scripts/screenshots.ts",
     "postinstall": "NODE_OPTIONS=--disable-warning=DEP0205 wxt prepare"
   },
   "comment:NODE_OPTIONS": "DEP0205 (module.register deprecated) is emitted by @tailwindcss/node's loader while loading wxt.config.ts under Node 23+. Cosmetic/upstream. Silenced per-code below so other deprecations still surface; drop once @tailwindcss/node uses module.registerHooks().",
@@ -25,6 +26,7 @@
     "@tailwindcss/vite": "^4.0.0",
     "@types/chrome": "^0.0.287",
     "lucide-static": "^1.17.0",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.6.3",
     "wxt": "^0.20.0"

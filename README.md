@@ -10,6 +10,11 @@ Tropa (from Russian *tropa*, "path") is built on a modern stack (WXT + Lit +
 Tailwind + TypeScript). It imports your existing FoxyProxy v9 settings, so
 switching over is lossless.
 
+## Install
+
+- **Firefox:** [addons.mozilla.org/firefox/addon/tropa](https://addons.mozilla.org/firefox/addon/tropa/)
+- **Chrome / Edge / Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/tropa/eaeighpdajffppafigihagnooihedbmh)
+
 ## Features
 
 - Switch proxies from the toolbar, or route per-site with include/exclude patterns
@@ -25,8 +30,8 @@ No accounts, no telemetry, no ads. See [PRIVACY.md](PRIVACY.md).
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/popup.png" height="280" alt="Toolbar popup">
-  <img src="screenshots/proxies.png" height="280" alt="Proxies panel">
+  <img src="screenshots/popup.png" width="49%" alt="Toolbar popup">
+  <img src="screenshots/proxies.png" width="49%" alt="Proxies panel">
 </p>
 
 <details>
