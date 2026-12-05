@@ -1,10 +1,18 @@
-# Build and submit the Firefox add-on to AMO. Needs the FIREFOX_EXTENSION_ID,
-# FIREFOX_JWT_ISSUER, and FIREFOX_JWT_SECRET repository secrets.
+# Build and submit the extension to AMO and the Chrome Web Store. The two jobs
+# run independently, so one store failing doesn't block the other.
+# Firefox needs FIREFOX_EXTENSION_ID, FIREFOX_JWT_ISSUER, FIREFOX_JWT_SECRET.
+# Chrome needs CHROME_EXTENSION_ID, CHROME_CLIENT_ID, CHROME_CLIENT_SECRET,
+# CHROME_REFRESH_TOKEN.
 
-name: Release Firefox add-on
+name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check store credentials without uploading
+        type: boolean
+        default: true
   push:
     tags:
       - 'v*'
@@ -13,7 +21,7 @@ permissions:
   contents: read
 
 jobs:
-  submit:
+  firefox:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -43,3 +51,36 @@ jobs:
           FIREFOX_EXTENSION_ID: ${{ secrets.FIREFOX_EXTENSION_ID }}
           FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
           FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+
+  chrome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: Check tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          pkg="v$(jq -r .version package.json)"
+          if [ "$pkg" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $pkg. Bump \"version\" in package.json, commit, and re-tag."
+            exit 1
+          fi
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build extension zip
+        run: bun run zip
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: chrome-${{ github.ref_name }}
+          path: .output/*-chrome.zip
+          include-hidden-files: true
+      - name: Submit to Chrome Web Store
+        run: bun run submit:chrome
+        env:
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}

@@ -11,6 +11,7 @@
     "build:firefox": "NODE_OPTIONS=--disable-warning=DEP0205 wxt build -b firefox",
     "zip": "NODE_OPTIONS=--disable-warning=DEP0205 wxt zip",
     "zip:firefox": "NODE_OPTIONS=--disable-warning=DEP0205 wxt zip -b firefox",
+    "submit:chrome": "NODE_OPTIONS=--disable-warning=DEP0205 wxt submit --chrome-zip .output/*-chrome.zip",
     "submit:firefox": "NODE_OPTIONS=--disable-warning=DEP0205 wxt submit --firefox-zip .output/*-firefox.zip --firefox-sources-zip .output/*-sources.zip",
     "compile": "tsc --noEmit",
     "postinstall": "NODE_OPTIONS=--disable-warning=DEP0205 wxt prepare"
