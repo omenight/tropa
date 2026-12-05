@@ -15,6 +15,8 @@ const DPR = 2;
 const POPUP_HEIGHT_SHARE = 0.78;
 const POPUP_MAX_WIDTH_SHARE = 0.8;
 const POPUP_RADIUS = 10;
+const MARQUEE = { width: 1400, height: 560 };
+const MARQUEE_POPUP_HEIGHT = 420;
 const PANELS = ['proxies', 'routing', 'wellbeing', 'network', 'appearance', 'data'];
 
 const wildcard = (pattern: string, title = ''): Pattern => ({ type: 'wildcard', title, pattern, active: true });
@@ -156,7 +158,13 @@ function darkTokens(): Record<string, string> {
   return tokens;
 }
 
-async function capturePopup(main: Session): Promise<Buffer> {
+interface PopupShot {
+  shot: Buffer;
+  size: { width: number; height: number };
+  scale: number;
+}
+
+async function capturePopup(main: Session): Promise<PopupShot> {
   const measure = await openPage(main, 'popup.html');
   const size = await measure.evaluate(() => {
     const r = document.body.getBoundingClientRect();
@@ -172,19 +180,13 @@ async function capturePopup(main: Session): Promise<Buffer> {
   const session = await launch(size, scale * DPR);
   try {
     const page = await openPage(session, 'popup.html');
-    const shot = await page.locator('body').screenshot();
-    return composePopup(main, shot, size, scale);
+    return { shot: await page.locator('body').screenshot(), size, scale };
   } finally {
     await session.close();
   }
 }
 
-async function composePopup(
-  main: Session,
-  shot: Buffer,
-  size: { width: number; height: number },
-  scale: number,
-): Promise<Buffer> {
+async function composePopup(main: Session, { shot, size, scale }: PopupShot): Promise<Buffer> {
   const t = darkTokens();
   const w = size.width * scale;
   const h = size.height * scale;
@@ -205,6 +207,44 @@ async function composePopup(
 </body></html>`);
   await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
   const out = await page.screenshot();
+  await page.close();
+  return out;
+}
+
+async function composeMarquee(main: Session, { shot, size }: PopupShot): Promise<Buffer> {
+  const t = darkTokens();
+  const scale = MARQUEE_POPUP_HEIGHT / size.height;
+  const logo = readFileSync(join(ROOT, 'src/assets/logo.svg')).toString('base64');
+  const page = await main.context.newPage();
+  await page.setViewportSize(MARQUEE);
+  await page.setContent(`<!doctype html>
+<html><body style="margin:0; font-family:'Noto Sans', system-ui, sans-serif">
+<div style="
+  width:${MARQUEE.width}px; height:${MARQUEE.height}px; box-sizing:border-box; padding:0 96px;
+  display:flex; align-items:center; justify-content:space-between; gap:64px;
+  background:
+    radial-gradient(ellipse 40% 75% at 74% 50%, color-mix(in oklch, ${t.accent} 30%, transparent), transparent 72%),
+    linear-gradient(160deg, ${t.surface}, ${t.page} 60%);">
+  <div>
+    <div style="display:flex; align-items:center; gap:20px">
+      <img src="data:image/svg+xml;base64,${logo}" style="width:76px; height:76px">
+      <span style="color:${t.fg}; font-size:72px; font-weight:600; letter-spacing:-0.01em">Tropa</span>
+    </div>
+    <p style="margin:28px 0 0; color:${t.fg}; font-size:30px; line-height:1.35">A modern proxy switcher<br>for Firefox and Chromium</p>
+    <p style="margin:20px 0 0; color:${t.muted}; font-size:21px">Per-site routing - exit IP check - site blocker</p>
+  </div>
+  <img src="data:image/png;base64,${shot.toString('base64')}" style="
+    display:block; flex:none; width:${size.width * scale}px; height:${size.height * scale}px;
+    border-radius:${POPUP_RADIUS * scale}px;
+    outline:${scale}px solid ${t['border-strong']}; outline-offset:-${scale}px;
+    box-shadow: 0 ${12 * scale}px ${40 * scale}px rgb(0 0 0 / 0.55), 0 ${2 * scale}px ${6 * scale}px rgb(0 0 0 / 0.4);">
+</div>
+</body></html>`);
+  await page.evaluate(async () => {
+    await Promise.all([...document.images].map((img) => img.decode()));
+    await document.fonts.ready;
+  });
+  const out = await page.screenshot({ scale: 'css' });
   await page.close();
   return out;
 }
@@ -235,7 +275,9 @@ async function main() {
       shots.set(panel, await page.screenshot());
       await page.close();
     }
-    shots.set('popup', await capturePopup(session));
+    const popup = await capturePopup(session);
+    shots.set('popup', await composePopup(session, popup));
+    const marquee = await composeMarquee(session, popup);
 
     const magick = hasMagick();
     if (!magick) console.warn('ImageMagick not found: PNGs are written unoptimized.');
@@ -245,7 +287,7 @@ async function main() {
       writeFileSync(full, png);
       if (magick) {
         execFileSync('magick', [full, '-strip', '-define', 'png:compression-level=9', full]);
-        execFileSync('magick', [full, '-filter', 'Lanczos', '-resize', '1280x800!', '-strip', store]);
+        execFileSync('magick', [full, '-filter', 'Lanczos', '-resize', '1280x800!', '-strip', '-alpha', 'off', store]);
       } else {
         const page = await session.context.newPage();
         await page.setViewportSize(VIEWPORT);
@@ -258,6 +300,11 @@ async function main() {
       }
       console.log(`${name}: ${full}`);
     }
+
+    const marqueePath = join(STORE_DIR, 'marquee.png');
+    writeFileSync(marqueePath, marquee);
+    if (magick) execFileSync('magick', [marqueePath, '-strip', '-alpha', 'off', marqueePath]);
+    console.log(`marquee: ${marqueePath}`);
   } finally {
     await session.close();
   }
