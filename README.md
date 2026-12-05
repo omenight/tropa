@@ -29,22 +29,24 @@ No accounts, no telemetry, no ads. See [PRIVACY.md](PRIVACY.md).
 
 ## Screenshots
 
-<p align="center">
-  <img src="screenshots/popup.png" width="49%" alt="Toolbar popup">
-  <img src="screenshots/proxies.png" width="49%" alt="Proxies panel">
-</p>
-
-<details>
-<summary>More - routing, wellbeing, network, appearance, data</summary>
-
-<p align="center">
-  <img src="screenshots/routing.png" width="720" alt="Routing"><br>
-  <img src="screenshots/wellbeing.png" width="720" alt="Wellbeing blocklist"><br>
-  <img src="screenshots/network.png" width="720" alt="Network"><br>
-  <img src="screenshots/appearance.png" width="720" alt="Appearance"><br>
-  <img src="screenshots/data.png" width="720" alt="Data">
-</p>
-</details>
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="screenshots/popup.png" alt="Toolbar popup"><br>Toolbar popup</td>
+    <td align="center" width="50%"><img src="screenshots/proxies.png" alt="Proxies"><br>Proxies</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="screenshots/routing.png" alt="Routing"><br>Routing</td>
+    <td align="center" width="50%"><img src="screenshots/wellbeing.png" alt="Wellbeing blocklist"><br>Wellbeing blocklist</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="screenshots/network.png" alt="Network"><br>Network</td>
+    <td align="center" width="50%"><img src="screenshots/appearance.png" alt="Appearance"><br>Appearance</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="screenshots/data.png" alt="Data"><br>Data</td>
+    <td></td>
+  </tr>
+</table>
 
 ## Browsers
 
