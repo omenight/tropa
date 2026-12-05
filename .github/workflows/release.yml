@@ -1,5 +1,6 @@
-# Build and submit the extension to AMO and the Chrome Web Store. The two jobs
-# run independently, so one store failing doesn't block the other.
+# Build and submit the extension to AMO and the Chrome Web Store, and on tag
+# pushes create a GitHub release with the zips attached. The jobs run
+# independently, so one failing doesn't block the others.
 # Firefox needs FIREFOX_EXTENSION_ID, FIREFOX_JWT_ISSUER, FIREFOX_JWT_SECRET.
 # Chrome needs CHROME_EXTENSION_ID, CHROME_CLIENT_ID, CHROME_CLIENT_SECRET,
 # CHROME_REFRESH_TOKEN.
@@ -84,3 +85,27 @@ jobs:
           CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
           CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run }}
+
+  github-release:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: Check tag matches package.json version
+        run: |
+          pkg="v$(jq -r .version package.json)"
+          if [ "$pkg" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $pkg. Bump \"version\" in package.json, commit, and re-tag."
+            exit 1
+          fi
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build zips
+        run: bun run zip && bun run zip:firefox
+      - name: Create GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes .output/*.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
