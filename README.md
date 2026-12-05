@@ -4,11 +4,13 @@
 
 # Tropa
 
-A modern proxy switcher for Firefox and Chromium browsers.
+A minimal, modern proxy switcher for Firefox and Chromium browsers.
 
-Tropa (from Russian *tropa*, "path") is built on a modern stack (WXT + Lit +
-Tailwind + TypeScript). It imports your existing FoxyProxy v9 settings, so
-switching over is lossless.
+Most proxy extensions have grown heavy over the years, with crowded settings
+pages, dated interfaces and features few people use. Tropa keeps what you
+actually need, switching proxies and routing sites through them, in a small,
+clean interface that stays out of your way. It's lightweight, and it imports
+your existing FoxyProxy v9 settings, so switching over is lossless.
 
 ## Install
 
@@ -60,7 +62,7 @@ Both ship as Manifest V3.
 
 ## Development
 
-Requires [Bun](https://bun.sh).
+Built with WXT, Lit, Tailwind and TypeScript. Requires [Bun](https://bun.sh).
 
 ```bash
 bun install            # install deps (also runs `wxt prepare`)
